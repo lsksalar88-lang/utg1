@@ -8,9 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Find project (project.zip or plain files)
+      - name: Find project
         run: |
-          if [ -f project.zip ]; then mkdir -p proj && unzip -q -o project.zip -d proj; echo "DIR=proj/UniversalGameTuner" >> $GITHUB_ENV; else echo "DIR=." >> $GITHUB_ENV; fi
+          Z=$(ls *.zip 2>/dev/null | head -n1)
+          if [ -n "$Z" ]; then mkdir -p proj && unzip -q -o "$Z" -d proj; echo "DIR=proj/UniversalGameTuner" >> $GITHUB_ENV; else echo "DIR=." >> $GITHUB_ENV; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
